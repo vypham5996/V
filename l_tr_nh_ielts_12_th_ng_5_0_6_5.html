@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lộ Trình IELTS 12 Tháng (5.0 → 6.5)</title>
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            primary: '#4F46E5',
+            emerald: {
+              500: '#10B981',
+              600: '#059669',
+            },
+            amber: {
+              500: '#F59E0B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .tab-btn-active {
+      background-color: #4F46E5;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+    }
+    .phase-card-active {
+      border-color: #4F46E5;
+      background-color: #EEF2FF;
+      box-shadow: 0 6px 20px -4px rgba(79, 70, 229, 0.18);
+    }
+    .checkbox-custom:checked {
+      background-color: #10B981;
+      border-color: #10B981;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Dashboard Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Title & Badges -->
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight leading-tight">
+                Lộ Trình IELTS Academic 12 Tháng
+              </h1>
+              <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <i data-lucide="target" class="w-3.5 h-3.5"></i> Mục tiêu: 5.0 → 6.5
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i> 12/2026 – 11/2027
+                </span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+                  <i data-lucide="clock" class="w-3.5 h-3.5"></i> 19:00–21:00 (6 ngày/tuần)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stats & Backup Actions -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <!-- Overall Progress -->
+          <div class="flex-1 sm:flex-none min-w-[180px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1">
+              <span>Tiến độ tổng thể</span>
+              <span id="overall-progress-text" class="text-indigo-600 font-bold">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="overall-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Study Streak -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shrink-0">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-[11px] font-medium text-amber-800 leading-none">Chuỗi học</div>
+              <div class="text-sm font-bold text-amber-900 mt-0.5"><span id="streak-count">0</span> ngày</div>
+            </div>
+          </div>
+
+          <!-- Export / Import JSON -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="exportData()" title="Sao lưu dữ liệu (JSON)" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Sao lưu</span>
+            </button>
+            <label title="Khôi phục dữ liệu (JSON)" class="cursor-pointer p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+              <i data-lucide="upload" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Khôi phục</span>
+              <input type="file" id="import-file" accept=".json" class="hidden" onchange="importData(event)" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Tabs">
+        <button onclick="switchTab('roadmap')" id="tab-btn-roadmap" class="tab-btn-active shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2">
+          <i data-lucide="map" class="w-4 h-4"></i> Lộ trình 4 Giai đoạn
+        </button>
+        <button onclick="switchTab('daily')" id="tab-btn-daily" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+          <i data-lucide="check-square" class="w-4 h-4"></i> Học hôm nay & Bấm giờ
+        </button>
+        <button onclick="switchTab('library')" id="tab-btn-library" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+          <i data-lucide="folder-open" class="w-4 h-4"></i> Kho tài liệu Drive
+        </button>
+        <button onclick="switchTab('tracker')" id="tab-btn-tracker" class="shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all flex items-center gap-2">
+          <i data-lucide="line-chart" class="w-4 h-4"></i> Sổ lỗi sai & Điểm thi thử
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: LỘ TRÌNH 4 GIAI ĐOẠN                -->
+    <!-- ========================================== -->
+    <section id="tab-roadmap" class="space-y-6">
+      <!-- 4 Interactive Phase Cards -->
+      <div id="phase-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Selected Phase Details -->
+      <div id="phase-detail-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: HỌC HÔM NAY & BẤM GIỜ               -->
+    <!-- ========================================== -->
+    <section id="tab-daily" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left: Daily Schedule 19:00 - 21:00 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="calendar-clock" class="w-5 h-5 text-indigo-600"></i>
+                Lịch học 19:00 – 21:00 (120 phút)
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Chọn giai đoạn và thứ trong tuần để xem khung bài học cụ thể.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="daily-phase-select" onchange="renderDailyPlanner()" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="1">Giai đoạn 1 (Foundation)</option>
+                <option value="2">Giai đoạn 2 (IELTS Foundation)</option>
+                <option value="3">Giai đoạn 3 (Band Development)</option>
+                <option value="4">Giai đoạn 4 (Exam Prep)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Day of Week Selector -->
+          <div id="day-selector" class="flex items-center gap-1.5 overflow-x-auto py-3">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Daily Checklist -->
+          <div id="daily-checklist-container" class="space-y-3 mt-2">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Complete Day Button -->
+          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="daily-status-note" class="text-xs text-slate-500">
+              Hoàn thành các mục trên và bấm nút để cộng chuỗi học hôm nay.
+            </div>
+            <button id="complete-day-btn" onclick="completeTodayStudy()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Hoàn thành buổi học hôm nay
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Study & Exam Timer -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="timer" class="w-5 h-5 text-indigo-600"></i>
+              Đồng hồ bấm giờ luyện đề
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Chọn nhanh thời lượng chuẩn IELTS hoặc Pomodoro để tập trung tối đa.</p>
+
+            <!-- Presets -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4">
+              <button onclick="setTimerPreset(25, 'Pomodoro (25 phút)')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition-colors">
+                Pomodoro (25p)
+              </button>
+              <button onclick="setTimerPreset(30, 'Listening Test (30 phút)')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition-colors">
+                Listening (30p)
+              </button>
+              <button onclick="setTimerPreset(60, 'Reading / Writing (60 phút)')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition-colors">
+                Read / Write (60p)
+              </button>
+              <button onclick="setTimerPreset(20, 'Writing Task 1 (20 phút)')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition-colors">
+                Task 1 (20p)
+              </button>
+              <button onclick="setTimerPreset(2, 'Speaking Part 2 (2 phút)')" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 border border-slate-200 transition-colors col-span-2 sm:col-span-2">
+                Speaking Part 2 (2 phút)
+              </button>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="mt-6 bg-slate-50 rounded-2xl border border-slate-200 p-6 text-center">
+              <div id="timer-label" class="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-2">
+                Pomodoro (25 phút)
+              </div>
+              <div id="timer-display" class="text-5xl sm:text-6xl font-extrabold text-slate-900 tracking-tight font-mono">
+                25:00
+              </div>
+              <div class="w-full bg-slate-200 rounded-full h-2 mt-5 overflow-hidden">
+                <div id="timer-progress" class="bg-indigo-600 h-2 rounded-full transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="grid grid-cols-3 gap-2.5 mt-6">
+            <button id="timer-start-btn" onclick="startTimer()" class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="play" class="w-4 h-4"></i> Bắt đầu
+            </button>
+            <button onclick="pauseTimer()" class="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="pause" class="w-4 h-4"></i> Tạm dừng
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Đặt lại
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: KHO TÀI LIỆU DRIVE                  -->
+    <!-- ========================================== -->
+    <section id="tab-library" class="hidden space-y-6">
+      <!-- Root Folder & Excel Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/15 text-indigo-100 mb-2">
+            <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Google Drive Cá Nhân
+          </span>
+          <h2 class="text-xl font-bold">Kho Tài Liệu IELTS & Bảng Theo Dõi Gốc</h2>
+          <p class="text-indigo-100 text-sm mt-1">Truy cập nhanh thư mục gốc chứa toàn bộ sách PDF, Audio và file Excel kế hoạch 12 tháng của bạn.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a href="https://drive.google.com/drive/folders/1EG4p2dmSnPIUbACJ8aOG1Gx9UxDUO6Go" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-sm transition-colors flex items-center gap-2 shadow-sm">
+            <i data-lucide="folder" class="w-4 h-4"></i> Mở thư mục IELTS
+          </a>
+          <a href="https://drive.google.com/file/d/1mCCYAC9eFPPHErk1v8P0xwVSzTPxQ7TJ/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white font-semibold text-sm transition-colors flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> File Excel Tracker
+          </a>
+        </div>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="library-search" type="text" oninput="renderLibrary()" placeholder="Tìm sách, audio, Cambridge, Collins..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div id="library-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Resource Cards Grid -->
+      <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: SỔ LỖI SAI & ĐIỂM THI THỬ           -->
+    <!-- ========================================== -->
+    <section id="tab-tracker" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left/Top: Mock Test Band Score Tracker -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-5 h-5 text-indigo-600"></i>
+              Theo dõi Điểm Thi Thử (Mock Tests)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Tự động tính Overall Band theo chuẩn làm tròn 0.5 của IELTS và so sánh với mục tiêu 6.5.</p>
+
+            <!-- SVG Chart -->
+            <div class="mt-4 bg-slate-50 rounded-xl border border-slate-200 p-4">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                <span>Biểu đồ tiến bộ Overall Band</span>
+                <span class="text-amber-600 flex items-center gap-1">
+                  <span class="inline-block w-3 h-0.5 bg-amber-500"></span> Mục tiêu 6.5
+                </span>
+              </div>
+              <div id="band-chart-container" class="w-full h-44 flex items-center justify-center">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Add Mock Test Form -->
+            <form id="mock-test-form" onsubmit="addMockTest(event)" class="mt-5 space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="text-xs font-bold text-slate-700 uppercase tracking-wider">Thêm kết quả thi thử mới</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" id="test-name" required placeholder="Tên đề (VD: Cam 17 - Test 1)" class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="date" id="test-date" required class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Listening</label>
+                  <input type="number" id="score-l" min="0" max="9" step="0.5" required placeholder="5.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Reading</label>
+                  <input type="number" id="score-r" min="0" max="9" step="0.5" required placeholder="5.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Writing</label>
+                  <input type="number" id="score-w" min="0" max="9" step="0.5" required placeholder="5.0" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-600 mb-1">Speaking</label>
+                  <input type="number" id="score-s" min="0" max="9" step="0.5" required placeholder="5.5" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Lưu điểm thi thử
+              </button>
+            </form>
+
+            <!-- Past Tests Table -->
+            <div class="mt-5 overflow-x-auto">
+              <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                    <th class="py-2 pr-2">Đề thi</th>
+                    <th class="py-2 px-1 text-center">L</th>
+                    <th class="py-2 px-1 text-center">R</th>
+                    <th class="py-2 px-1 text-center">W</th>
+                    <th class="py-2 px-1 text-center">S</th>
+                    <th class="py-2 px-2 text-center">Overall</th>
+                    <th class="py-2 pl-1 text-right">Xóa</th>
+                  </tr>
+                </thead>
+                <tbody id="mock-tests-tbody" class="divide-y divide-slate-100">
+                  <!-- Rendered by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/Bottom: Mistake Notebook -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="book-open-check" class="w-5 h-5 text-indigo-600"></i>
+              Sổ Ghi Lỗi Sai (Mistake Log)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Ghi lại lỗi lặp lại để tránh mất điểm oan trong phòng thi thật.</p>
+
+            <!-- Add Mistake Form -->
+            <form id="mistake-form" onsubmit="addMistake(event)" class="mt-4 space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="mistake-skill" class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="Listening">Listening</option>
+                  <option value="Reading">Reading</option>
+                  <option value="Writing">Writing</option>
+                  <option value="Speaking">Speaking</option>
+                </select>
+                <input type="text" id="mistake-source" required placeholder="Nguồn bài (VD: Collins Unit 3)" class="px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <input type="text" id="mistake-issue" required placeholder="Lỗi gặp phải (VD: Nghe sót số nhiều 's' ở Part 1)" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input type="text" id="mistake-fix" required placeholder="Cách sửa / Ghi nhớ (VD: Đọc trước ngữ cảnh danh từ số ít/nhiều)" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i> Ghi vào sổ lỗi sai
+              </button>
+            </form>
+
+            <!-- Filters -->
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              <select id="filter-mistake-skill" onchange="renderMistakes()" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">
+                <option value="ALL">Tất cả kỹ năng</option>
+                <option value="Listening">Listening</option>
+                <option value="Reading">Reading</option>
+                <option value="Writing">Writing</option>
+                <option value="Speaking">Speaking</option>
+              </select>
+              <select id="filter-mistake-status" onchange="renderMistakes()" class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700">
+                <option value="ALL">Tất cả trạng thái</option>
+                <option value="OPEN">Chưa khắc phục</option>
+                <option value="RESOLVED">Đã nắm vững</option>
+              </select>
+            </div>
+
+            <!-- Mistakes List -->
+            <div id="mistakes-list" class="mt-4 space-y-3 max-h-[460px] overflow-y-auto pr-1">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Lộ Trình IELTS Academic 12 Tháng (5.0 → 6.5) • Dữ liệu tự động lưu trên trình duyệt của bạn.</span>
+      <span class="font-medium text-indigo-600">Kiên trì 2 tiếng mỗi ngày – Chắc chắn cán mốc 6.5!</span>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATIC DATA: 4 PHASES, MAPPED DRIVE MATERIALS, ONLINE RESOURCES & MILESTONES
+    // =========================================================================
+    const PHASES_DATA = [
+      {
+        id: 1,
+        name: "Giai đoạn 1: Foundation (A2 → B1)",
+        shortName: "Giai đoạn 1",
+        subtitle: "Foundation (A2 → B1)",
+        monthsRange: "Tháng 1–3 (12/2026 – 02/2027)",
+        focus: "Củng cố nghe/đọc nền tảng A2 lên B1, ngữ pháp & từ vựng cơ bản, viết đoạn 80–120 từ rõ ý; chưa làm đề full.",
+        driveMaterials: [
+          {
+            title: "Macmillan IELTS Foundation (Sách PDF)",
+            type: "PDF",
+            note: "Tháng 1: Unit 1–3 | Tháng 2: Unit 4–6 | Tháng 3: Unit 7–11",
+            url: "https://drive.google.com/file/d/1FjVKY99U7EfpbVm9RBEqt3a2q85vnUn4/view?usp=drivesdk"
+          },
+          {
+            title: "Thư mục Macmillan IELTS Foundation",
+            type: "Thư mục",
+            note: "Chứa trọn bộ sách và file audio CD1, CD2 đi kèm.",
+            url: "https://drive.google.com/drive/folders/1m6OndoNgaQaG-hDNwjB8_5GUJQnNEQN1"
+          },
+          {
+            title: "Audio Macmillan (Unit 7–11)",
+            type: "Audio",
+            note: "Luyện nghe chép chính tả & shadowing cho Tháng 3.",
+            url: "https://drive.google.com/drive/folders/1yglUA9woSLf9xkL9KLL7gZ5eAOQyOYRd"
+          }
+        ],
+        onlineResources: [
+          {
+            title: "British Council A2 Listening",
+            note: "Luyện nghe nền tảng theo chủ đề ngắn mỗi ngày.",
+            url: "https://learnenglish.britishcouncil.org/skills/listening/a2-listening"
+          },
+          {
+            title: "British Council A2 Reading",
+            note: "Đọc hiểu văn bản ngắn, tập tìm ý chính và từ mới.",
+            url: "https://learnenglish.britishcouncil.org/skills/reading/a2-reading"
+          },
+          {
+            title: "British Council Grammar & Vocabulary",
+            note: "Củng cố thì cơ bản, câu ghép, từ loại và từ vựng A2–B1.",
+            url: "https://learnenglish.britishcouncil.org/free-resources/grammar"
+          },
+          {
+            title: "British Council Vocabulary",
+            note: "Học từ vựng theo chủ đề kèm bài tập tương tác.",
+            url: "https://learnenglish.britishcouncil.org/free-resources/vocabulary"
+          },
+          {
+            title: "BBC 6 Minute English",
+            note: "Nghe 1 tập/ngày, ghi 5–7 từ mới và tóm tắt lại bằng lời.",
+            url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english"
+          }
+        ],
+        months: [
+          {
+            label: "Tháng 1 (12/2026)",
+            milestones: [
+              { id: "p1_m1_1", text: "Hoàn thành Macmillan IELTS Foundation: Unit 1 – Unit 3" },
+              { id: "p1_m1_2", text: "Ôn vững 6 thì cơ bản & cấu trúc câu đơn/câu ghép (British Council Grammar)" },
+              { id: "p1_m1_3", text: "Nghe ít nhất 15 bài British Council A2 Listening & BBC 6 Minute English" },
+              { id: "p1_m1_4", text: "Tập viết 8 đoạn văn ngắn (80–100 từ) về chủ đề quen thuộc" }
+            ]
+          },
+          {
+            label: "Tháng 2 (01/2027)",
+            milestones: [
+              { id: "p1_m2_1", text: "Hoàn thành Macmillan IELTS Foundation: Unit 4 – Unit 6" },
+              { id: "p1_m2_2", text: "Hoàn thành 15 bài British Council A2/B1 Reading & ghi sổ từ vựng" },
+              { id: "p1_m2_3", text: "Luyện nói Part 1 (trả lời 2–3 câu rõ ý) cho 10 chủ đề cơ bản" },
+              { id: "p1_m2_4", text: "Viết đoạn văn 100–120 từ có câu chủ đề (Topic sentence) rõ ràng" }
+            ]
+          },
+          {
+            label: "Tháng 3 (02/2027)",
+            milestones: [
+              { id: "p1_m3_1", text: "Hoàn thành Macmillan IELTS Foundation: Unit 7 – Unit 11 (kèm Audio Unit 7–11)" },
+              { id: "p1_m3_2", text: "Tổng ôn ngữ pháp nền tảng: Mệnh đề quan hệ, Câu bị động, So sánh" },
+              { id: "p1_m3_3", text: "Làm bài Mini-test đánh giá trình độ B1 cuối Giai đoạn 1" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        name: "Giai đoạn 2: IELTS Foundation",
+        shortName: "Giai đoạn 2",
+        subtitle: "IELTS Foundation",
+        monthsRange: "Tháng 4–6 (03/2027 – 05/2027)",
+        focus: "Làm quen tất cả dạng câu hỏi Listening/Reading, kỹ năng paraphrase, lập dàn ý Task 1/Task 2, Speaking Parts 1–3; cuối tháng 6 bắt đầu bấm giờ.",
+        driveMaterials: [
+          {
+            title: "Collins Listening for IELTS (Sách PDF)",
+            type: "PDF",
+            note: "Tháng 4: Unit 1–4 | Tháng 5: Unit 5–8 | Tháng 6: Unit 9–12",
+            url: "https://drive.google.com/file/d/1JruTeIS8P-yq1HoHVxWvfVWls-j5vZT4/view?usp=drivesdk"
+          },
+          {
+            title: "Audio Collins Listening (CD1 - 39 tracks)",
+            type: "Audio",
+            note: "Trọn bộ 39 file MP3 luyện nghe theo từng dạng bài Collins.",
+            url: "https://drive.google.com/drive/folders/1HoZxZzTvM5g2eh1lrTkQhwOCK6bhsoQ9"
+          },
+          {
+            title: "100 IELTS Writing Topics - Idea & Vocab Guide (PDF)",
+            type: "PDF",
+            note: "Lấy ý tưởng & từ vựng theo chủ đề cho Writing Task 2.",
+            url: "https://drive.google.com/file/d/1VcSdSDTJE0GS3b0OI0ZyIGzOHKVXxBl4/view?usp=drivesdk"
+          },
+          {
+            title: "Ôn hoàn thiện Macmillan IELTS Foundation (PDF)",
+            type: "PDF",
+            note: "Tra cứu lại kỹ năng Reading/Writing/Speaking nền tảng.",
+            url: "https://drive.google.com/file/d/1FjVKY99U7EfpbVm9RBEqt3a2q85vnUn4/view?usp=drivesdk"
+          }
+        ],
+        onlineResources: [
+          {
+            title: "IELTS Official Academic Sample Questions",
+            note: "Làm quen định dạng câu hỏi chính thức của kỳ thi IELTS Academic.",
+            url: "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test"
+          },
+          {
+            title: "British Council IELTS Academic Prep",
+            note: "Hướng dẫn chiến thuật làm bài 4 kỹ năng chuẩn British Council.",
+            url: "https://takeielts.britishcouncil.org/prepare/ielts-academic"
+          }
+        ],
+        months: [
+          {
+            label: "Tháng 4 (03/2027)",
+            milestones: [
+              { id: "p2_m4_1", text: "Hoàn thành Collins Listening for IELTS: Unit 1 – Unit 4 (+ Audio)" },
+              { id: "p2_m4_2", text: "Nắm chắc dạng Reading: Gap-fill, True/False/Not Given & kỹ năng Paraphrase" },
+              { id: "p2_m4_3", text: "Học cấu trúc Writing Task 1 (Biểu đồ đường, cột, tròn) & viết 4 bài mẫu" },
+              { id: "p2_m4_4", text: "Luyện Speaking Part 1 & lập dàn ý nhanh Part 2 (Cue card)" }
+            ]
+          },
+          {
+            label: "Tháng 5 (04/2027)",
+            milestones: [
+              { id: "p2_m5_1", text: "Hoàn thành Collins Listening for IELTS: Unit 5 – Unit 8 (+ Audio)" },
+              { id: "p2_m5_2", text: "Nắm chắc dạng Reading: Matching Headings, Multiple Choice" },
+              { id: "p2_m5_3", text: "Dùng sách 100 IELTS Writing Topics để lập dàn ý & viết 4 bài Task 2 (Opinion/Discussion)" },
+              { id: "p2_m5_4", text: "Luyện Speaking Part 2 (nói đủ 1.5–2 phút) & làm quen Part 3" }
+            ]
+          },
+          {
+            label: "Tháng 6 (05/2027)",
+            milestones: [
+              { id: "p2_m6_1", text: "Hoàn thành Collins Listening for IELTS: Unit 9 – Unit 12 (+ Audio)" },
+              { id: "p2_m6_2", text: "Ôn hoàn thiện các dạng bài trong IELTS Official Sample Questions" },
+              { id: "p2_m6_3", text: "Bắt đầu bấm giờ làm từng Section/Passage lẻ (Listening 30p, Reading 20p/passage)" },
+              { id: "p2_m6_4", text: "Thi thử 1 bài Mini-Mock cuối Giai đoạn 2 (mục tiêu chạm 5.5)" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        name: "Giai đoạn 3: Band Development",
+        shortName: "Giai đoạn 3",
+        subtitle: "Band Development",
+        monthsRange: "Tháng 7–9 (06/2027 – 08/2027)",
+        focus: "Luyện đề Cambridge có bấm giờ từng kỹ năng, phân tích lỗi sai chuyên sâu, nâng độ khó B1/B2, luyện Speaking & Writing theo tiêu chí chấm IELTS.",
+        driveMaterials: [
+          {
+            title: "Cambridge IELTS 17 (PDF Bản đẹp)",
+            type: "PDF",
+            note: "Tháng 7 (06/2027) — Luyện 4 Tests có bấm giờ và chữa chi tiết.",
+            url: "https://drive.google.com/file/d/1h3l8AUOv7hz0rQn5R3hxpYnF8zvrwC42/view?usp=drivesdk"
+          },
+          {
+            title: "Cambridge IELTS 18 (PDF)",
+            type: "PDF",
+            note: "Tháng 8 (07/2027) — Luyện 4 Tests nâng tốc độ đọc & nghe.",
+            url: "https://drive.google.com/file/d/1wxpaUOo4soKlSpZRAdCbF9ofM2w9wd-6/view?usp=drivesdk"
+          },
+          {
+            title: "Thư mục Cam 18 + Audio (Test 1–4)",
+            type: "Thư mục",
+            note: "Mở audio tương ứng cho 4 đề Listening của Cambridge 18.",
+            url: "https://drive.google.com/drive/folders/1Fv--O97qMvWLoc1GmtysICRB4-kfGRBy"
+          },
+          {
+            title: "Cambridge IELTS 19 (PDF)",
+            type: "PDF",
+            note: "Tháng 9 (08/2027) — Luyện 4 Tests sát xu hướng ra đề mới.",
+            url: "https://drive.google.com/file/d/1NLEmRvBC_Ez3G23PENqzwzUFXe01Ffo2/view?usp=drivesdk"
+          },
+          {
+            title: "Thư mục Audio Cam 19",
+            type: "Audio",
+            note: "Trọn bộ file nghe cho Cambridge IELTS 19.",
+            url: "https://drive.google.com/drive/folders/1VZ4deLN73TSOS36pQCM4NCjKSNSmFsEP"
+          },
+          {
+            title: "100 IELTS Writing Topics (PDF)",
+            type: "PDF",
+            note: "Nâng cấp từ vựng B2/C1 và ý tưởng cho đề Writing Cam 17–19.",
+            url: "https://drive.google.com/file/d/1VcSdSDTJE0GS3b0OI0ZyIGzOHKVXxBl4/view?usp=drivesdk"
+          }
+        ],
+        onlineResources: [
+          {
+            title: "British Council IELTS Academic Prep",
+            note: "Đối chiếu tiêu chí chấm điểm (Band Descriptors) Writing & Speaking.",
+            url: "https://takeielts.britishcouncil.org/prepare/ielts-academic"
+          }
+        ],
+        months: [
+          {
+            label: "Tháng 7 (06/2027) — Cambridge IELTS 17",
+            milestones: [
+              { id: "p3_c17_t1", text: "Cam 17 - Test 1 (Listening, Reading, Writing, Speaking + Chữa lỗi)" },
+              { id: "p3_c17_t2", text: "Cam 17 - Test 2 (Listening, Reading, Writing, Speaking + Chữa lỗi)" },
+              { id: "p3_c17_t3", text: "Cam 17 - Test 3 (Listening, Reading, Writing, Speaking + Chữa lỗi)" },
+              { id: "p3_c17_t4", text: "Cam 17 - Test 4 (Listening, Reading, Writing, Speaking + Chữa lỗi)" }
+            ]
+          },
+          {
+            label: "Tháng 8 (07/2027) — Cambridge IELTS 18",
+            milestones: [
+              { id: "p3_c18_t1", text: "Cam 18 - Test 1 (Full 4 kỹ năng có bấm giờ + Ghi sổ lỗi sai)" },
+              { id: "p3_c18_t2", text: "Cam 18 - Test 2 (Full 4 kỹ năng có bấm giờ + Ghi sổ lỗi sai)" },
+              { id: "p3_c18_t3", text: "Cam 18 - Test 3 (Full 4 kỹ năng có bấm giờ + Ghi sổ lỗi sai)" },
+              { id: "p3_c18_t4", text: "Cam 18 - Test 4 (Full 4 kỹ năng có bấm giờ + Ghi sổ lỗi sai)" }
+            ]
+          },
+          {
+            label: "Tháng 9 (08/2027) — Cambridge IELTS 19",
+            milestones: [
+              { id: "p3_c19_t1", text: "Cam 19 - Test 1 (Full 4 kỹ năng + Phân tích paraphrase)" },
+              { id: "p3_c19_t2", text: "Cam 19 - Test 2 (Full 4 kỹ năng + Phân tích paraphrase)" },
+              { id: "p3_c19_t3", text: "Cam 19 - Test 3 (Full 4 kỹ năng + Phân tích paraphrase)" },
+              { id: "p3_c19_t4", text: "Cam 19 - Test 4 (Full 4 kỹ năng + Đạt mốc ổn định 6.0)" }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        name: "Giai đoạn 4: Exam Preparation",
+        shortName: "Giai đoạn 4",
+        subtitle: "Exam Preparation",
+        monthsRange: "Tháng 10–12 (09/2027 – 11/2027)",
+        focus: "Luyện full mock test định kỳ như thi thật, tối ưu quản lý thời gian, chữa triệt để lỗi lặp lại và tổng ôn trọng điểm trước ngày thi.",
+        driveMaterials: [
+          {
+            title: "Cambridge IELTS 20 Academic (PDF đầy đủ)",
+            type: "PDF",
+            note: "Tháng 10 (09/2027) — Làm Full Mock Test 4 đề chuẩn thời gian thi.",
+            url: "https://drive.google.com/file/d/1VuMzuW7NmqH_DbLfWkUxwY-PsgM4SPp6/view?usp=drivesdk"
+          },
+          {
+            title: "CAM 20 Reading - Listening (Bản đẹp PDF)",
+            type: "PDF",
+            note: "Bản in sắc nét, dễ đọc trên máy tính/tablet khi bấm giờ.",
+            url: "https://drive.google.com/file/d/1Q8ogrgNFhzetv8skuTj-S4_puewoyzPR/view?usp=drivesdk"
+          },
+          {
+            title: "Audio Cam 20 (.zip) & Thư mục Cam 20",
+            type: "Audio",
+            note: "Tải file nén audio hoặc mở trực tiếp thư mục Cam 20.",
+            url: "https://drive.google.com/drive/folders/1U15-UJQ-H8qXNE2WM2cRc9_t5Mj4s3BQ"
+          },
+          {
+            title: "Cambridge IELTS 21 (PDF mới nhất)",
+            type: "PDF",
+            note: "Tháng 11 & 12 (10–11/2027) — Bộ đề mới nhất để làm Full Mock Test chốt band 6.5+.",
+            url: "https://drive.google.com/file/d/1a3J6pudrf6yutTQmNIwhcpLp9z_kin9Q/view?usp=drivesdk"
+          },
+          {
+            title: "Thư mục Audio Cam 21 (Đầy đủ)",
+            type: "Audio",
+            note: "Hoặc mở nhanh từng file audio Test 1–4 ở Kho tài liệu Drive.",
+            url: "https://drive.google.com/drive/folders/1EiYQkp4k1TK70laQu9-W1aiaJ5GTwbBO"
+          }
+        ],
+        onlineResources: [
+          {
+            title: "Audio Cam 21 - Test 1 (Mở trực tiếp)",
+            note: "Link nghe trực tiếp Test 1 trên Google Drive.",
+            url: "https://drive.google.com/file/d/1xsMy1CpCnFZh_V38lbkOZk0beW15cRrc/view?usp=drivesdk"
+          },
+          {
+            title: "Audio Cam 21 - Test 2 (Mở trực tiếp)",
+            note: "Link nghe trực tiếp Test 2 trên Google Drive.",
+            url: "https://drive.google.com/file/d/1qXnwZO7wqwG_z-ZHBqgY-k1mWb4lldN7/view?usp=drivesdk"
+          },
+          {
+            title: "Audio Cam 21 - Test 3 (Mở trực tiếp)",
+            note: "Link nghe trực tiếp Test 3 trên Google Drive.",
+            url: "https://drive.google.com/file/d/1s16M4aGOjQsFc3EHK59RW6FziSlJ0Dbt/view?usp=drivesdk"
+          },
+          {
+            title: "Audio Cam 21 - Test 4 (Mở trực tiếp)",
+            note: "Link nghe trực tiếp Test 4 trên Google Drive.",
+            url: "https://drive.google.com/file/d/11N5HyWfhrZoZfu6wqo9gaVlLnTfYqBBZ/view?usp=drivesdk"
+          }
+        ],
+        months: [
+          {
+            label: "Tháng 10 (09/2027) — Full Mock Tests Cambridge 20",
+            milestones: [
+              { id: "p4_c20_t1", text: "Full Mock Test: Cam 20 - Test 1 (Bấm giờ liên tục L+R+W)" },
+              { id: "p4_c20_t2", text: "Full Mock Test: Cam 20 - Test 2 (Chấm điểm & rà soát sổ lỗi sai)" },
+              { id: "p4_c20_t3", text: "Full Mock Test: Cam 20 - Test 3 (Tối ưu phân bổ thời gian Reading)" },
+              { id: "p4_c20_t4", text: "Full Mock Test: Cam 20 - Test 4 (Ổn định điểm 6.5+)" }
+            ]
+          },
+          {
+            label: "Tháng 11 (10/2027) — Full Mock Tests Cambridge 21",
+            milestones: [
+              { id: "p4_c21_t1", text: "Full Mock Test: Cam 21 - Test 1 (Như thi thật)" },
+              { id: "p4_c21_t2", text: "Full Mock Test: Cam 21 - Test 2 (Như thi thật)" },
+              { id: "p4_c21_t3", text: "Full Mock Test: Cam 21 - Test 3 (Như thi thật)" },
+              { id: "p4_c21_t4", text: "Full Mock Test: Cam 21 - Test 4 (Chốt phong độ 6.5+)" }
+            ]
+          },
+          {
+            label: "Tháng 12 (11/2027) — Tổng ôn & Về đích",
+            milestones: [
+              { id: "p4_fin_1", text: "Rà soát 100% các mục trong Sổ lỗi sai (Mistake Log) để không lặp lại" },
+              { id: "p4_fin_2", text: "Ôn lại bộ từ vựng & dàn ý trọng điểm Writing Task 1 & Task 2" },
+              { id: "p4_fin_3", text: "Luyện Speaking Mock Interview 3 buổi giữ phản xạ tự nhiên" },
+              { id: "p4_fin_4", text: "Nghỉ ngơi giữ sức khỏe & tự tin bước vào kỳ thi IELTS Academic!" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Full Resource Library Data for Tab 3
+    const LIBRARY_RESOURCES = [
+      // Phase 1
+      { title: "Macmillan IELTS Foundation (Sách PDF)", phase: "Giai đoạn 1", type: "PDF", tip: "Dùng xuyên suốt Tháng 1–3 (Unit 1–11) để xây nền tảng 4 kỹ năng A2→B1.", url: "https://drive.google.com/file/d/1FjVKY99U7EfpbVm9RBEqt3a2q85vnUn4/view?usp=drivesdk" },
+      { title: "Thư mục Macmillan IELTS Foundation", phase: "Giai đoạn 1", type: "Thư mục", tip: "Chứa đầy đủ sách PDF và các thư mục Audio CD1, CD2.", url: "https://drive.google.com/drive/folders/1m6OndoNgaQaG-hDNwjB8_5GUJQnNEQN1" },
+      { title: "Audio Macmillan (Unit 7–11)", phase: "Giai đoạn 1", type: "Audio", tip: "File nghe dành cho Tháng 3 (02/2027), luyện nghe kết hợp đọc transcript.", url: "https://drive.google.com/drive/folders/1yglUA9woSLf9xkL9KLL7gZ5eAOQyOYRd" },
+      // Phase 2
+      { title: "Collins Listening for IELTS (Sách PDF)", phase: "Giai đoạn 2", type: "PDF", tip: "Học theo từng dạng bài Listening (Tháng 4: U1-4, Tháng 5: U5-8, Tháng 6: U9-12).", url: "https://drive.google.com/file/d/1JruTeIS8P-yq1HoHVxWvfVWls-j5vZT4/view?usp=drivesdk" },
+      { title: "Audio Collins Listening (CD1 - 39 tracks)", phase: "Giai đoạn 2", type: "Audio", tip: "39 file MP3 đi kèm sách Collins Listening for IELTS.", url: "https://drive.google.com/drive/folders/1HoZxZzTvM5g2eh1lrTkQhwOCK6bhsoQ9" },
+      { title: "100 IELTS Writing Topics - Idea & Vocab Guide", phase: "Giai đoạn 2", type: "PDF", tip: "Tra cứu ý tưởng & collocations cho Writing Task 2 từ Giai đoạn 2 đến 4.", url: "https://drive.google.com/file/d/1VcSdSDTJE0GS3b0OI0ZyIGzOHKVXxBl4/view?usp=drivesdk" },
+      // Phase 3
+      { title: "Cambridge IELTS 17 (PDF Bản đẹp)", phase: "Giai đoạn 3", type: "PDF", tip: "Dùng cho Tháng 7 (06/2027) — 4 Tests luyện kỹ năng có bấm giờ.", url: "https://drive.google.com/file/d/1h3l8AUOv7hz0rQn5R3hxpYnF8zvrwC42/view?usp=drivesdk" },
+      { title: "Cambridge IELTS 18 (PDF)", phase: "Giai đoạn 3", type: "PDF", tip: "Dùng cho Tháng 8 (07/2027) — 4 Tests nâng độ chính xác.", url: "https://drive.google.com/file/d/1wxpaUOo4soKlSpZRAdCbF9ofM2w9wd-6/view?usp=drivesdk" },
+      { title: "Thư mục Cam 18 + Audio (Test 1–4)", phase: "Giai đoạn 3", type: "Thư mục", tip: "Chứa sách và file audio đầy đủ của Cambridge IELTS 18.", url: "https://drive.google.com/drive/folders/1Fv--O97qMvWLoc1GmtysICRB4-kfGRBy" },
+      { title: "Cambridge IELTS 19 (PDF)", phase: "Giai đoạn 3", type: "PDF", tip: "Dùng cho Tháng 9 (08/2027) — 4 Tests sát đề thi gần đây.", url: "https://drive.google.com/file/d/1NLEmRvBC_Ez3G23PENqzwzUFXe01Ffo2/view?usp=drivesdk" },
+      { title: "Thư mục Audio Cam 19", phase: "Giai đoạn 3", type: "Audio", tip: "Trọn bộ Audio Listening cho Cambridge IELTS 19.", url: "https://drive.google.com/drive/folders/1VZ4deLN73TSOS36pQCM4NCjKSNSmFsEP" },
+      // Phase 4
+      { title: "Cambridge IELTS 20 Academic (PDF đầy đủ)", phase: "Giai đoạn 4", type: "PDF", tip: "Dùng cho Tháng 10 (09/2027) — Luyện Full Mock Test 4 đề.", url: "https://drive.google.com/file/d/1VuMzuW7NmqH_DbLfWkUxwY-PsgM4SPp6/view?usp=drivesdk" },
+      { title: "CAM 20 Reading - Listening (Bản đẹp PDF)", phase: "Giai đoạn 4", type: "PDF", tip: "Bản tách riêng Reading & Listening sắc nét, dễ đọc trên màn hình.", url: "https://drive.google.com/file/d/1Q8ogrgNFhzetv8skuTj-S4_puewoyzPR/view?usp=drivesdk" },
+      { title: "Audio Cam 20 (.zip)", phase: "Giai đoạn 4", type: "Audio", tip: "File nén chứa toàn bộ audio Listening của Cambridge 20.", url: "https://drive.google.com/file/d/1ci_9iG6zCUlwR6h61igjQMKgAAu3T8nv/view?usp=drivesdk" },
+      { title: "Thư mục Cambridge IELTS 20", phase: "Giai đoạn 4", type: "Thư mục", tip: "Truy cập nhanh toàn bộ file sách và audio Cam 20.", url: "https://drive.google.com/drive/folders/1U15-UJQ-H8qXNE2WM2cRc9_t5Mj4s3BQ" },
+      { title: "Cambridge IELTS 21 (PDF mới nhất)", phase: "Giai đoạn 4", type: "PDF", tip: "Dùng cho Tháng 11–12 (10–11/2027) — Bộ đề mới nhất để thi thử chốt điểm.", url: "https://drive.google.com/file/d/1a3J6pudrf6yutTQmNIwhcpLp9z_kin9Q/view?usp=drivesdk" },
+      { title: "Thư mục Audio Cam 21", phase: "Giai đoạn 4", type: "Audio", tip: "Trọn bộ thư mục audio của Cambridge IELTS 21.", url: "https://drive.google.com/drive/folders/1EiYQkp4k1TK70laQu9-W1aiaJ5GTwbBO" },
+      { title: "Audio Cam 21 — Test 1", phase: "Giai đoạn 4", type: "Audio", tip: "Mở nghe trực tiếp Test 1 khi làm Full Mock Test.", url: "https://drive.google.com/file/d/1xsMy1CpCnFZh_V38lbkOZk0beW15cRrc/view?usp=drivesdk" },
+      { title: "Audio Cam 21 — Test 2", phase: "Giai đoạn 4", type: "Audio", tip: "Mở nghe trực tiếp Test 2 khi làm Full Mock Test.", url: "https://drive.google.com/file/d/1qXnwZO7wqwG_z-ZHBqgY-k1mWb4lldN7/view?usp=drivesdk" },
+      { title: "Audio Cam 21 — Test 3", phase: "Giai đoạn 4", type: "Audio", tip: "Mở nghe trực tiếp Test 3 khi làm Full Mock Test.", url: "https://drive.google.com/file/d/1s16M4aGOjQsFc3EHK59RW6FziSlJ0Dbt/view?usp=drivesdk" },
+      { title: "Audio Cam 21 — Test 4", phase: "Giai đoạn 4", type: "Audio", tip: "Mở nghe trực tiếp Test 4 khi làm Full Mock Test.", url: "https://drive.google.com/file/d/11N5HyWfhrZoZfu6wqo9gaVlLnTfYqBBZ/view?usp=drivesdk" },
+      // Web bổ trợ
+      { title: "British Council A2 Listening", phase: "Web bổ trợ", type: "Web", tip: "Luyện nghe nền tảng A2 theo chủ đề (Giai đoạn 1).", url: "https://learnenglish.britishcouncil.org/skills/listening/a2-listening" },
+      { title: "British Council A2 Reading", phase: "Web bổ trợ", type: "Web", tip: "Luyện đọc hiểu nền tảng A2 (Giai đoạn 1).", url: "https://learnenglish.britishcouncil.org/skills/reading/a2-reading" },
+      { title: "British Council Grammar", phase: "Web bổ trợ", type: "Web", tip: "Củng cố ngữ pháp từ cơ bản đến nâng cao.", url: "https://learnenglish.britishcouncil.org/free-resources/grammar" },
+      { title: "British Council Vocabulary", phase: "Web bổ trợ", type: "Web", tip: "Học từ vựng theo chủ đề có bài tập thực hành.", url: "https://learnenglish.britishcouncil.org/free-resources/vocabulary" },
+      { title: "BBC 6 Minute English", phase: "Web bổ trợ", type: "Web", tip: "Nghe 6 phút mỗi ngày tăng vốn từ vựng học thuật và phát âm.", url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" },
+      { title: "IELTS Official Sample Questions", phase: "Web bổ trợ", type: "Web", tip: "Đề mẫu chính thức từ IELTS.org (Giai đoạn 2).", url: "https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test" },
+      { title: "British Council IELTS Academic Prep", phase: "Web bổ trợ", type: "Web", tip: "Tài liệu hướng dẫn thi IELTS Academic chuẩn.", url: "https://takeielts.britishcouncil.org/prepare/ielts-academic" }
+    ];
+
+    // Daily Schedule Templates (19:00 - 21:00)
+    const DAYS_OF_WEEK = [
+      { id: "Mon", label: "Thứ 2" },
+      { id: "Tue", label: "Thứ 3" },
+      { id: "Wed", label: "Thứ 4" },
+      { id: "Thu", label: "Thứ 5" },
+      { id: "Fri", label: "Thứ 6" },
+      { id: "Sat", label: "Thứ 7" },
+      { id: "Sun", label: "Chủ nhật" }
+    ];
+
+    function getDailyBlocks(phaseId, dayId) {
+      if (dayId === "Sun") {
+        return [
+          { time: "Tùy chọn (30–45p)", title: "Nghỉ ngơi hoặc ôn nhẹ từ vựng tuần qua", desc: "Xem lại Sổ lỗi sai (Mistake Log) và nghe 1 tập BBC 6 Minute English thư giãn." },
+          { time: "Chuẩn bị tuần mới", title: "Lên kế hoạch tài liệu cho tuần tới", desc: "Kiểm tra mốc hoàn thành trong Lộ trình 4 Giai đoạn." }
+        ];
+      }
+
+      const isOddDay = (dayId === "Mon" || dayId === "Wed" || dayId === "Fri");
+      const isSat = (dayId === "Sat");
+
+      if (phaseId === 1) {
+        if (isSat) {
+          return [
+            { time: "19:00 – 19:20", title: "Ôn tập từ vựng & ngữ pháp cả tuần", desc: "Tự kiểm tra lại 20–30 từ mới đã ghi chép trong tuần." },
+            { time: "19:20 – 20:10", title: "Tổng hợp bài tập Macmillan Unit hiện tại", desc: "Hoàn thành các bài luyện tập còn lại trong sách Macmillan IELTS Foundation." },
+            { time: "20:10 – 20:45", title: "Viết 1 đoạn văn hoàn chỉnh (100–120 từ)", desc: "Áp dụng ngữ pháp và từ vựng vừa học, tự kiểm tra lỗi chia động từ." },
+            { time: "20:45 – 21:00", title: "Cập nhật Sổ lỗi sai", desc: "Ghi 2–3 lỗi ngữ pháp/chính tả hay gặp nhất vào tab Sổ lỗi sai." }
+          ];
+        }
+        return isOddDay ? [
+          { time: "19:00 – 19:15", title: "Ôn từ vựng & ngữ pháp nền tảng", desc: "1 bài ngắn trên British Council Grammar/Vocabulary." },
+          { time: "19:15 – 19:45", title: "Kỹ năng chính 1: Listening (Nền tảng)", desc: "Nghe 1 bài British Council A2 hoặc BBC 6 Minute English + đọc transcript." },
+          { time: "19:45 – 20:00", title: "Ghi chép từ mới & phát âm", desc: "Ghi 5–7 cụm từ hay và đọc nhại (shadowing) 5 phút." },
+          { time: "20:00 – 20:40", title: "Kỹ năng chính 2: Reading (Macmillan)", desc: "Đọc bài trong Macmillan IELTS Foundation, tập tìm ý chính." },
+          { time: "20:40 – 21:00", title: "Tự chữa lỗi & tổng kết", desc: "Đối chiếu đáp án và ghi lỗi sai vào Sổ lỗi sai." }
+        ] : [
+          { time: "19:00 – 19:15", title: "Ôn lại từ vựng buổi trước", desc: "Đặt 3–5 câu ngắn với từ vựng đã học." },
+          { time: "19:15 – 19:50", title: "Kỹ năng chính 1: Writing (Đoạn văn ngắn)", desc: "Luyện viết đoạn 80–120 từ theo chủ đề trong Macmillan." },
+          { time: "19:50 – 20:05", title: "Kiểm tra ngữ pháp & từ nối", desc: "Rà soát câu chủ đề, liên từ (however, therefore, because...)." },
+          { time: "20:05 – 20:40", title: "Kỹ năng chính 2: Speaking Part 1", desc: "Tự ghi âm trả lời 5 câu hỏi quen thuộc (mỗi câu 2–3 ý)." },
+          { time: "20:40 – 21:00", title: "Nghe lại bản ghi âm & sửa lỗi", desc: "Chú ý phát âm âm cuối (ending sounds) và sự trôi chảy." }
+        ];
+      }
+
+      if (phaseId === 2) {
+        if (isSat) {
+          return [
+            { time: "19:00 – 19:30", title: "Luyện 1 Unit Collins Listening (có bấm giờ)", desc: "Làm phần Exam Practice cuối Unit trong sách Collins Listening." },
+            { time: "19:30 – 20:10", title: "Lập dàn ý & viết 1 bài Writing Task 1/Task 2", desc: "Tham khảo ý tưởng từ file 100 IELTS Writing Topics." },
+            { time: "20:10 – 20:45", title: "Luyện nói Speaking Part 1–2–3 trọn vẹn", desc: "Dùng đồng hồ bấm giờ 2 phút cho Part 2." },
+            { time: "20:45 – 21:00", title: "Ghi chép Paraphrase & Sổ lỗi sai", desc: "Tổng hợp các cặp từ đồng nghĩa (paraphrase) gặp trong tuần." }
+          ];
+        }
+        return isOddDay ? [
+          { time: "19:00 – 19:15", title: "Ôn bảng Paraphrase & Từ vựng học thuật", desc: "Xem lại 10 cặp từ đồng nghĩa hay xuất hiện trong IELTS." },
+          { time: "19:15 – 19:50", title: "Kỹ năng chính 1: Collins Listening for IELTS", desc: "Học 1 phần Unit + nghe Audio CD1 tương ứng." },
+          { time: "19:50 – 20:05", title: "Phân tích bẫy (Distractors)", desc: "Đọc transcript tìm lý do sai và các từ gây nhiễu." },
+          { time: "20:05 – 20:45", title: "Kỹ năng chính 2: Reading theo dạng câu hỏi", desc: "Luyện 1 Passage (Gap-fill, T/F/NG, Matching) từ IELTS Official / Macmillan." },
+          { time: "20:45 – 21:00", title: "Ghi lỗi sai & rút kinh nghiệm", desc: "Cập nhật Sổ lỗi sai." }
+        ] : [
+          { time: "19:00 – 19:15", title: "Đọc ý tưởng trong 100 IELTS Writing Topics", desc: "Chọn 1 chủ đề, ghi chú 5 collocations đắt giá." },
+          { time: "19:15 – 19:55", title: "Kỹ năng chính 1: Writing Task 1 / Task 2", desc: "Lập dàn ý chi tiết (10p) và viết thân bài/bài hoàn chỉnh (30p)." },
+          { time: "19:55 – 20:10", title: "Tự chấm theo 4 tiêu chí IELTS", desc: "Kiểm tra Task Response, Coherence, Lexical Resource, Grammar." },
+          { time: "20:10 – 20:45", title: "Kỹ năng chính 2: Speaking Part 2 & 3", desc: "Bấm giờ 1 phút chuẩn bị, 2 phút nói Part 2 + trả lời 3 câu Part 3." },
+          { time: "20:45 – 21:00", title: "Ghi lại cụm từ hay cần dùng lại", desc: "Lưu vào sổ tay cá nhân." }
+        ];
+      }
+
+      if (phaseId === 3) {
+        if (isSat) {
+          return [
+            { time: "19:00 – 19:35", title: "Bấm giờ Full Listening Test (Cam 17–19)", desc: "Nghe 1 lần duy nhất như thi thật, không dừng băng." },
+            { time: "19:35 – 20:35", title: "Bấm giờ Full Reading Test (60 phút)", desc: "Hoàn thành đủ 3 Passages trong đúng 60 phút." },
+            { time: "20:35 – 21:00", title: "Chấm điểm & nhập vào Biểu đồ thi thử", desc: "Ghi điểm vào tab Điểm thi thử và đánh dấu câu sai để chữa." }
+          ];
+        }
+        return isOddDay ? [
+          { time: "19:00 – 19:15", title: "Ôn Sổ lỗi sai Reading/Listening", desc: "Nhắc lại 3 lỗi hay mắc nhất để tránh lặp lại." },
+          { time: "19:15 – 19:50", title: "Luyện 2 Sections Listening (Cam 17–19)", desc: "Tập trung Part 3 & Part 4 để nâng band lên 6.5+." },
+          { time: "19:50 – 20:05", title: "Chữa sâu Transcript & Paraphrase", desc: "Nghe lại đúng đoạn bị lỡ và ghi chú từ khóa." },
+          { time: "20:05 – 20:45", title: "Luyện 2 Passages Reading (Bấm giờ 40p)", desc: "Áp dụng chiến thuật Skimming & Scanning." },
+          { time: "20:45 – 21:00", title: "Ghi bảng Keyword Table & Sổ lỗi sai", desc: "Lập bảng từ khóa trong câu hỏi vs trong bài đọc." }
+        ] : [
+          { time: "19:00 – 19:15", title: "Lấy ý tưởng từ 100 IELTS Writing Topics", desc: "Ôn cấu trúc câu phức và từ nối học thuật." },
+          { time: "19:15 – 20:15", title: "Bấm giờ Writing Task 1 (20p) + Task 2 (40p)", desc: "Luyện viết theo đề trong Cambridge 17–19." },
+          { time: "20:15 – 20:30", title: "Tự biên tập & nâng cấp từ vựng", desc: "Thay thế các từ đơn giản bằng collocations B2." },
+          { time: "20:30 – 21:00", title: "Speaking Mock Test (Parts 1–2–3)", desc: "Trả lời trọn bộ 1 đề Speaking trong Cambridge." }
+        ];
+      }
+
+      // Phase 4
+      if (isSat) {
+        return [
+          { time: "19:00 – 20:30", title: "Full Mock Test: Listening (30p) + Reading (60p)", desc: "Làm liên tục không nghỉ trên đề Cambridge 20 hoặc 21." },
+          { time: "20:30 – 21:00", title: "Chấm điểm & Phân tích lỗi sai cốt lõi", desc: "Cập nhật ngay điểm lên Biểu đồ tiến bộ và Sổ lỗi sai." }
+        ];
+      }
+      return isOddDay ? [
+        { time: "19:00 – 19:30", title: "Bấm giờ Full Listening (Cam 20 / Cam 21)", desc: "Giữ tập trung tối đa 30 phút liên tục." },
+        { time: "19:30 – 19:50", title: "Chữa triệt để mọi câu sai", desc: "Xác định lỗi do nghe không ra, sai chính tả hay dính bẫy." },
+        { time: "19:50 – 20:50", title: "Bấm giờ Full Reading (60 phút)", desc: "Quản lý thời gian chặt chẽ: 18p – 20p – 22p." },
+        { time: "20:50 – 21:00", title: "Cập nhật Sổ lỗi sai", desc: "Đánh dấu 'Đã nắm vững' cho các lỗi đã khắc phục được." }
+      ] : [
+        { time: "19:00 – 20:00", title: "Bấm giờ Full Writing (60 phút: T1 + T2)", desc: "Đảm bảo đủ số từ (150+ và 250+) và còn 5 phút soát lỗi." },
+        { time: "20:00 – 20:20", title: "Soát lỗi ngữ pháp & tối ưu diễn đạt", desc: "Kiểm tra mạo từ, số ít/nhiều, sự hòa hợp chủ-vị." },
+        { time: "20:20 – 20:50", title: "Speaking Mock Interview (15p x 2 lượt)", desc: "Luyện phản xạ tự nhiên, tự tin cho cả 3 phần." },
+        { time: "20:50 – 21:00", title: "Tổng kết & chuẩn bị tâm lý thi thật", desc: "Ghi nhận sự tiến bộ của bản thân." }
+      ];
+    }
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "ielts_12m_tracker_v1";
+
+    const DEFAULT_STATE = {
+      activeTab: "roadmap",
+      activePhase: 1,
+      selectedDay: "Mon",
+      dailyPhase: 1,
+      completedMilestones: {}, // { milestoneId: true }
+      dailyChecks: {}, // { "p1_Mon_0": true }
+      streak: 0,
+      lastCompletedDate: null, // "YYYY-MM-DD"
+      mockTests: [
+        {
+          id: "sample_t1",
+          name: "[Mẫu] Đầu vào (Diagnostic)",
+          date: "2026-12-02",
+          l: 5.0,
+          r: 5.5,
+          w: 4.5,
+          s: 5.0,
+          overall: 5.0
+        }
+      ],
+      mistakes: [
+        {
+          id: "sample_m1",
+          skill: "Listening",
+          source: "[Mẫu] Collins Unit 1",
+          issue: "Hay nghe sót âm cuối 's/es' ở dạng điền từ Part 1",
+          fix: "Đọc kỹ mạo từ (a/an) và động từ đi kèm trước khi nghe để đoán số ít/nhiều.",
+          resolved: false
+        },
+        {
+          id: "sample_m2",
+          skill: "Reading",
+          source: "[Mẫu] Macmillan Unit 2",
+          issue: "Nhầm lẫn giữa False và Not Given",
+          fix: "False là thông tin trái ngược hoàn toàn trong bài; Not Given là không có thông tin để khẳng định.",
+          resolved: false
+        }
+      ]
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return { ...DEFAULT_STATE, ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Không thể lưu dữ liệu vào trình duyệt.", "error");
+      }
+      updateHeaderStats();
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS: TOASTS, TABS, HEADER STATS
+    // =========================================================================
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const bgClass = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-indigo-600";
+      toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("translate-y-2", "opacity-0");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+
+      ["roadmap", "daily", "library", "tracker"].forEach(id => {
+        const section = document.getElementById(`tab-${id}`);
+        const btn = document.getElementById(`tab-btn-${id}`);
+        if (id === tabId) {
+          section.classList.remove("hidden");
+          btn.classList.add("tab-btn-active");
+          btn.classList.remove("text-slate-600", "hover:bg-slate-100");
+        } else {
+          section.classList.add("hidden");
+          btn.classList.remove("tab-btn-active");
+          btn.classList.add("text-slate-600", "hover:bg-slate-100");
+        }
+      });
+
+      if (tabId === "roadmap") renderRoadmap();
+      if (tabId === "daily") renderDailyPlanner();
+      if (tabId === "library") renderLibrary();
+      if (tabId === "tracker") {
+        renderMockTests();
+        renderMistakes();
+      }
+      lucide.createIcons();
+    }
+
+    function getPhaseProgress(phase) {
+      let total = 0;
+      let done = 0;
+      phase.months.forEach(m => {
+        m.milestones.forEach(ms => {
+          total++;
+          if (appState.completedMilestones[ms.id]) done++;
+        });
+      });
+      return { total, done, pct: total === 0 ? 0 : Math.round((done / total) * 100) };
+    }
+
+    function updateHeaderStats() {
+      let totalAll = 0;
+      let doneAll = 0;
+      PHASES_DATA.forEach(p => {
+        const stats = getPhaseProgress(p);
+        totalAll += stats.total;
+        doneAll += stats.done;
+      });
+      const pct = totalAll === 0 ? 0 : Math.round((doneAll / totalAll) * 100);
+      document.getElementById("overall-progress-text").textContent = `${pct}% (${doneAll}/${totalAll})`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+      document.getElementById("streak-count").textContent = appState.streak;
+    }
+
+    // =========================================================================
+    // 4. TAB 1: LỘ TRÌNH 4 GIAI ĐOẠN
+    // =========================================================================
+    function selectPhase(phaseId) {
+      appState.activePhase = phaseId;
+      saveState();
+      renderRoadmap();
+    }
+
+    function toggleMilestone(milestoneId) {
+      if (appState.completedMilestones[milestoneId]) {
+        delete appState.completedMilestones[milestoneId];
+      } else {
+        appState.completedMilestones[milestoneId] = true;
+      }
+      saveState();
+      renderRoadmap();
+    }
+
+    function getBadgeColor(type) {
+      if (type === "PDF") return "bg-rose-50 text-rose-700 border-rose-200";
+      if (type === "Audio") return "bg-amber-50 text-amber-700 border-amber-200";
+      if (type === "Thư mục") return "bg-indigo-50 text-indigo-700 border-indigo-200";
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    }
+
+    function renderRoadmap() {
+      // 1. Render 4 Phase Cards
+      const grid = document.getElementById("phase-cards-grid");
+      grid.innerHTML = PHASES_DATA.map(p => {
+        const stats = getPhaseProgress(p);
+        const isActive = appState.activePhase === p.id;
+        return `
+          <button onclick="selectPhase(${p.id})" class="text-left p-4 rounded-2xl border-2 transition-all bg-white hover:border-indigo-300 ${isActive ? 'phase-card-active' : 'border-slate-200'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider ${isActive ? 'text-indigo-700' : 'text-slate-500'}">${p.shortName}</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full ${stats.pct === 100 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}">${stats.pct}%</span>
+            </div>
+            <div class="font-bold text-slate-900 mt-1 text-base">${p.subtitle}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${p.monthsRange}</div>
+            <div class="w-full bg-slate-200 rounded-full h-1.5 mt-3 overflow-hidden">
+              <div class="bg-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: ${stats.pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      // 2. Render Active Phase Details
+      const phase = PHASES_DATA.find(p => p.id === appState.activePhase) || PHASES_DATA[0];
+      const detailEl = document.getElementById("phase-detail-container");
+
+      detailEl.innerHTML = `
+        <div class="p-5 sm:p-6 border-b border-slate-100 bg-slate-50/70">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">${phase.monthsRange}</span>
+              <h2 class="text-xl font-bold text-slate-900 mt-0.5">${phase.name}</h2>
+            </div>
+            <button onclick="appState.dailyPhase=${phase.id}; document.getElementById('daily-phase-select').value='${phase.id}'; switchTab('daily');" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5">
+              <i data-lucide="play-circle" class="w-4 h-4"></i> Học lịch giai đoạn này
+            </button>
+          </div>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <strong class="text-slate-800">Trọng tâm:</strong> ${phase.focus}
+          </p>
+        </div>
+
+        <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Mapped Drive Materials & Online Resources -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+                <i data-lucide="hard-drive" class="w-4 h-4 text-indigo-600"></i>
+                Tài liệu Google Drive cho giai đoạn này
+              </h3>
+              <div class="space-y-2.5">
+                ${phase.driveMaterials.map(m => `
+                  <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-white hover:border-indigo-200 transition-all">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="font-semibold text-sm text-slate-900 leading-snug">${m.title}</div>
+                      <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full border ${getBadgeColor(m.type)}">${m.type}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">${m.note}</p>
+                    <a href="${m.url}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800">
+                      Mở trên Drive <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-3">
+                <i data-lucide="globe" class="w-4 h-4 text-emerald-600"></i>
+                Nguồn học bổ trợ / Truy cập nhanh
+              </h3>
+              <div class="space-y-2">
+                ${phase.onlineResources.map(r => `
+                  <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-xs sm:text-sm text-slate-800">${r.title}</span>
+                      <i data-lucide="arrow-up-right" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">${r.note}</p>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Monthly Milestones -->
+          <div class="lg:col-span-7 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-emerald-600"></i>
+              Mốc hoàn thành chi tiết theo từng tháng
+            </h3>
+            ${phase.months.map(month => `
+              <div class="rounded-xl border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 px-4 py-2.5 border-b border-slate-200 font-bold text-sm text-slate-800">
+                  ${month.label}
+                </div>
+                <div class="divide-y divide-slate-100 bg-white">
+                  ${month.milestones.map(ms => {
+                    const checked = !!appState.completedMilestones[ms.id];
+                    return `
+                      <label class="flex items-start gap-3 p-3.5 cursor-pointer hover:bg-slate-50 transition-colors">
+                        <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMilestone('${ms.id}')" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
+                        <span class="text-sm leading-snug ${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${ms.text}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. TAB 2: HỌC HÔM NAY & ĐỒNG HỒ BẤM GIỜ
+    // =========================================================================
+    function selectDay(dayId) {
+      appState.selectedDay = dayId;
+      saveState();
+      renderDailyPlanner();
+    }
+
+    function toggleDailyCheck(key) {
+      if (appState.dailyChecks[key]) {
+        delete appState.dailyChecks[key];
+      } else {
+        appState.dailyChecks[key] = true;
+      }
+      saveState();
+      renderDailyPlanner();
+    }
+
+    function renderDailyPlanner() {
+      const phaseSelect = document.getElementById("daily-phase-select");
+      appState.dailyPhase = parseInt(phaseSelect.value, 10) || 1;
+
+      // Render Day Selector
+      const dayContainer = document.getElementById("day-selector");
+      dayContainer.innerHTML = DAYS_OF_WEEK.map(d => {
+        const active = appState.selectedDay === d.id;
+        return `
+          <button onclick="selectDay('${d.id}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${d.label}
+          </button>
+        `;
+      }).join("");
+
+      // Render Checklist Blocks
+      const blocks = getDailyBlocks(appState.dailyPhase, appState.selectedDay);
+      const listContainer = document.getElementById("daily-checklist-container");
+      listContainer.innerHTML = blocks.map((b, idx) => {
+        const key = `p${appState.dailyPhase}_${appState.selectedDay}_${idx}`;
+        const checked = !!appState.dailyChecks[key];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${checked ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50/70 border-slate-200 hover:border-indigo-200'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleDailyCheck('${key}')" class="mt-1 w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0" />
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700">${b.time}</span>
+                <span class="text-sm font-bold ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">${b.title}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-1">${b.desc}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      // Check if today already completed
+      const todayStr = new Date().toISOString().split("T")[0];
+      const btn = document.getElementById("complete-day-btn");
+      const note = document.getElementById("daily-status-note");
+      if (appState.lastCompletedDate === todayStr) {
+        btn.disabled = true;
+        btn.classList.add("opacity-60", "cursor-not-allowed");
+        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Đã hoàn thành hôm nay!`;
+        note.textContent = "Tuyệt vời! Bạn đã giữ vững chuỗi học hôm nay. Hẹn gặp lại ngày mai nhé.";
+      } else {
+        btn.disabled = false;
+        btn.classList.remove("opacity-60", "cursor-not-allowed");
+        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> Hoàn thành buổi học hôm nay`;
+        note.textContent = "Hoàn thành các mục trên và bấm nút để cộng chuỗi học hôm nay.";
+      }
+      lucide.createIcons();
+    }
+
+    function completeTodayStudy() {
+      const todayStr = new Date().toISOString().split("T")[0];
+      if (appState.lastCompletedDate === todayStr) {
+        showToast("Bạn đã hoàn thành buổi học hôm nay rồi!", "info");
+        return;
+      }
+      appState.streak = (appState.streak || 0) + 1;
+      appState.lastCompletedDate = todayStr;
+      saveState();
+      renderDailyPlanner();
+      showToast(`Chúc mừng! Chuỗi học của bạn đã lên ${appState.streak} ngày liên tiếp!`, "success");
+    }
+
+    // --- TIMER LOGIC ---
+    let timerTotalSeconds = 25 * 60;
+    let timerRemainingSeconds = 25 * 60;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerRemainingSeconds / 60);
+      const secs = timerRemainingSeconds % 60;
+      document.getElementById("timer-display").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      const pct = timerTotalSeconds > 0 ? (timerRemainingSeconds / timerTotalSeconds) * 100 : 0;
+      document.getElementById("timer-progress").style.width = `${pct}%`;
+    }
+
+    function setTimerPreset(minutes, label) {
+      pauseTimer();
+      timerTotalSeconds = minutes * 60;
+      timerRemainingSeconds = minutes * 60;
+      document.getElementById("timer-label").textContent = label;
+      updateTimerDisplay();
+    }
+
+    function playBeep() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (timerRemainingSeconds <= 0) {
+        timerRemainingSeconds = timerTotalSeconds;
+      }
+      timerInterval = setInterval(() => {
+        timerRemainingSeconds--;
+        updateTimerDisplay();
+        if (timerRemainingSeconds <= 0) {
+          pauseTimer();
+          playBeep();
+          showToast("Hết giờ! Bạn đã hoàn thành phiên bấm giờ.", "info");
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemainingSeconds = timerTotalSeconds;
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // 6. TAB 3: KHO TÀI LIỆU DRIVE
+    // =========================================================================
+    let currentLibraryFilter = "Tất cả";
+    const LIBRARY_FILTER_OPTIONS = ["Tất cả", "Giai đoạn 1", "Giai đoạn 2", "Giai đoạn 3", "Giai đoạn 4", "Web bổ trợ"];
+
+    function setLibraryFilter(filter) {
+      currentLibraryFilter = filter;
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      const filtersEl = document.getElementById("library-filters");
+      filtersEl.innerHTML = LIBRARY_FILTER_OPTIONS.map(f => {
+        const active = currentLibraryFilter === f;
+        return `
+          <button onclick="setLibraryFilter('${f}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+            ${f}
+          </button>
+        `;
+      }).join("");
+
+      const query = (document.getElementById("library-search").value || "").toLowerCase().trim();
+      const filtered = LIBRARY_RESOURCES.filter(item => {
+        const matchFilter = currentLibraryFilter === "Tất cả" || item.phase === currentLibraryFilter;
+        const matchQuery = !query || item.title.toLowerCase().includes(query) || item.tip.toLowerCase().includes(query) || item.phase.toLowerCase().includes(query);
+        return matchFilter && matchQuery;
+      });
+
+      const grid = document.getElementById("library-grid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Không tìm thấy tài liệu phù hợp.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:border-indigo-300 hover:shadow-sm transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${getBadgeColor(item.type)}">${item.type}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${item.phase}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm leading-snug">${item.title}</h3>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${item.tip}</p>
+          </div>
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-slate-200 hover:border-indigo-600 font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
+            ${item.type === 'Web' ? 'Truy cập trang web' : 'Mở trên Drive'}
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 7. TAB 4: SỔ LỖI SAI & ĐIỂM THI THỬ
+    // =========================================================================
+    function calcIeltsOverall(l, r, w, s) {
+      const avg = (l + r + w + s) / 4;
+      return Math.round(avg * 2) / 2;
+    }
+
+    function addMockTest(e) {
+      e.preventDefault();
+      const name = document.getElementById("test-name").value.trim();
+      const date = document.getElementById("test-date").value;
+      const l = parseFloat(document.getElementById("score-l").value);
+      const r = parseFloat(document.getElementById("score-r").value);
+      const w = parseFloat(document.getElementById("score-w").value);
+      const s = parseFloat(document.getElementById("score-s").value);
+      const overall = calcIeltsOverall(l, r, w, s);
+
+      appState.mockTests.push({
+        id: "t_" + Date.now(),
+        name, date, l, r, w, s, overall
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById("test-date").value = new Date().toISOString().split("T")[0];
+      renderMockTests();
+      showToast(`Đã lưu đề "${name}" — Overall ${overall.toFixed(1)}!`, "success");
+    }
+
+    function deleteMockTest(id) {
+      appState.mockTests = appState.mockTests.filter(t => t.id !== id);
+      saveState();
+      renderMockTests();
+      showToast("Đã xóa kết quả thi thử.", "info");
+    }
+
+    function renderMockTests() {
+      const tbody = document.getElementById("mock-tests-tbody");
+      if (appState.mockTests.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">Chưa có kết quả thi thử nào. Hãy thêm đề đầu tiên ở trên!</td></tr>`;
+      } else {
+        tbody.innerHTML = appState.mockTests.map(t => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 pr-2">
+              <div class="font-semibold text-slate-800 text-xs sm:text-sm">${t.name}</div>
+              <div class="text-[11px] text-slate-400">${t.date}</div>
+            </td>
+            <td class="py-2.5 px-1 text-center text-xs font-medium text-slate-600">${t.l.toFixed(1)}</td>
+            <td class="py-2.5 px-1 text-center text-xs font-medium text-slate-600">${t.r.toFixed(1)}</td>
+            <td class="py-2.5 px-1 text-center text-xs font-medium text-slate-600">${t.w.toFixed(1)}</td>
+            <td class="py-2.5 px-1 text-center text-xs font-medium text-slate-600">${t.s.toFixed(1)}</td>
+            <td class="py-2.5 px-2 text-center">
+              <span class="inline-block px-2 py-0.5 rounded-full text-xs font-bold ${t.overall >= 6.5 ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">
+                ${t.overall.toFixed(1)}
+              </span>
+            </td>
+            <td class="py-2.5 pl-1 text-right">
+              <button onclick="deleteMockTest('${t.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 transition-colors" title="Xóa">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      // Render SVG Progression Chart
+      const chartContainer = document.getElementById("band-chart-container");
+      const tests = appState.mockTests;
+      if (tests.length === 0) {
+        chartContainer.innerHTML = `<div class="text-xs text-slate-400">Thêm điểm thi thử để xem biểu đồ tiến bộ</div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const width = 460;
+      const height = 150;
+      const padL = 32;
+      const padR = 20;
+      const padT = 16;
+      const padB = 26;
+      const minBand = 4.0;
+      const maxBand = 8.5;
+
+      const getY = (band) => {
+        const clamped = Math.max(minBand, Math.min(maxBand, band));
+        return padT + ((maxBand - clamped) / (maxBand - minBand)) * (height - padT - padB);
+      };
+
+      const targetY = getY(6.5);
+      const stepX = tests.length > 1 ? (width - padL - padR) / (tests.length - 1) : 0;
+
+      const points = tests.map((t, i) => {
+        const x = tests.length === 1 ? width / 2 : padL + i * stepX;
+        const y = getY(t.overall);
+        return { x, y, band: t.overall, label: `#${i + 1}` };
+      });
+
+      const polylinePoints = points.map(p => `${p.x},${p.y}`).join(" ");
+
+      chartContainer.innerHTML = `
+        <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
+          <!-- Y-axis guide lines -->
+          ${[4.5, 5.5, 6.5, 7.5].map(b => {
+            const y = getY(b);
+            return `
+              <line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="#E2E8F0" stroke-width="1" />
+              <text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#64748B">${b.toFixed(1)}</text>
+            `;
+          }).join("")}
+
+          <!-- Target 6.5 Dashed Line -->
+          <line x1="${padL}" y1="${targetY}" x2="${width - padR}" y2="${targetY}" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5,4" />
+
+          <!-- Progression Line -->
+          ${points.length > 1 ? `<polyline fill="none" stroke="#4F46E5" stroke-width="2.5" points="${polylinePoints}" />` : ''}
+
+          <!-- Data Points -->
+          ${points.map(p => `
+            <circle cx="${p.x}" cy="${p.y}" r="5" fill="#4F46E5" stroke="#FFFFFF" stroke-width="2" />
+            <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="10" font-weight="bold" fill="#1E293B">${p.band.toFixed(1)}</text>
+            <text x="${p.x}" y="${height - 6}" text-anchor="middle" font-size="10" fill="#64748B">${p.label}</text>
+          `).join("")}
+        </svg>
+      `;
+      lucide.createIcons();
+    }
+
+    // --- MISTAKE LOG ---
+    function addMistake(e) {
+      e.preventDefault();
+      const skill = document.getElementById("mistake-skill").value;
+      const source = document.getElementById("mistake-source").value.trim();
+      const issue = document.getElementById("mistake-issue").value.trim();
+      const fix = document.getElementById("mistake-fix").value.trim();
+
+      appState.mistakes.unshift({
+        id: "m_" + Date.now(),
+        skill, source, issue, fix, resolved: false
+      });
+      saveState();
+      e.target.reset();
+      renderMistakes();
+      showToast("Đã thêm vào Sổ lỗi sai!", "success");
+    }
+
+    function toggleMistakeResolved(id) {
+      const item = appState.mistakes.find(m => m.id === id);
+      if (item) {
+        item.resolved = !item.resolved;
+        saveState();
+        renderMistakes();
+      }
+    }
+
+    function deleteMistake(id) {
+      appState.mistakes = appState.mistakes.filter(m => m.id !== id);
+      saveState();
+      renderMistakes();
+      showToast("Đã xóa mục lỗi sai.", "info");
+    }
+
+    function renderMistakes() {
+      const skillFilter = document.getElementById("filter-mistake-skill").value;
+      const statusFilter = document.getElementById("filter-mistake-status").value;
+
+      const filtered = appState.mistakes.filter(m => {
+        const matchSkill = skillFilter === "ALL" || m.skill === skillFilter;
+        const matchStatus = statusFilter === "ALL" || (statusFilter === "RESOLVED" ? m.resolved : !m.resolved);
+        return matchSkill && matchStatus;
+      });
+
+      const listEl = document.getElementById("mistakes-list");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">Không có lỗi sai nào khớp bộ lọc.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(m => `
+        <div class="p-3.5 rounded-xl border transition-all ${m.resolved ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200'}">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${m.skill}</span>
+              <span class="text-xs font-medium text-slate-500">${m.source}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleMistakeResolved('${m.id}')" class="px-2 py-1 rounded-lg text-[11px] font-semibold transition-colors ${m.resolved ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700'}">
+                ${m.resolved ? '✓ Đã nắm vững' : 'Đánh dấu đã sửa'}
+              </button>
+              <button onclick="deleteMistake('${m.id}')" class="p-1 text-slate-400 hover:text-rose-600 transition-colors" title="Xóa">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+          <div class="text-sm font-semibold ${m.resolved ? 'line-through text-slate-400' : 'text-slate-800'}">${m.issue}</div>
+          <div class="text-xs text-slate-600 mt-1 bg-slate-50 p-2 rounded-lg border border-slate-100">
+            <strong class="text-emerald-700">Cách sửa:</strong> ${m.fix}
+          </div>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 8. EXPORT / IMPORT JSON BACKUP
+    // =========================================================================
+    function exportData() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ielts_12m_backup_${new Date().toISOString().split("T")[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Đã tải xuống file sao lưu JSON!", "success");
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (typeof imported !== "object" || !imported) throw new Error("Invalid");
+          appState = { ...DEFAULT_STATE, ...imported };
+          saveState();
+          switchTab(appState.activeTab || "roadmap");
+          showToast("Khôi phục dữ liệu thành công!", "success");
+        } catch (err) {
+          showToast("File JSON không hợp lệ. Vui lòng kiểm tra lại.", "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Set default date for mock test form
+      const dateInput = document.getElementById("test-date");
+      if (dateInput) dateInput.value = new Date().toISOString().split("T")[0];
+
+      // Sync daily phase select
+      const dailySelect = document.getElementById("daily-phase-select");
+      if (dailySelect) dailySelect.value = String(appState.dailyPhase || 1);
+
+      updateHeaderStats();
+      updateTimerDisplay();
+      switchTab(appState.activeTab || "roadmap");
+    });
+  </script>
+</body>
+</html>
